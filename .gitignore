@@ -1,0 +1,9 @@
+# Terraform files
+.terraform/
+terraform.tfstate
+terraform.tfstate.backup
+terraform/terraform.tfvars
+terraform/key.json
+
+# Ansible temp files
+*.retry

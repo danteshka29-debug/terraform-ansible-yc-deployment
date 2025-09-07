@@ -1,0 +1,6 @@
+# terraform/terraform.tfvars.example
+
+cloud_id  = "b1gxxxxxxxxxxxxxxxx"
+folder_id = "b1gxxxxxxxxxxxxxxxx"
+subnet_id = "e9bxxxxxxxxxxxxxxxx"
+public_key = "ssh-rsa AAAA..."

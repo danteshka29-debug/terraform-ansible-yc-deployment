@@ -1,0 +1,47 @@
+# ansible/playbook.yml
+
+- name: Configure Web Server with Docker
+  hosts: web
+  become: true # Выполнять команды с sudo
+  
+  tasks:
+    - name: Ensure old Docker packages are removed
+      ansible.builtin.apt:
+        name:
+          - docker
+          - docker-engine
+          - docker.io
+          - containerd
+          - runc
+        state: absent
+
+    - name: Download Docker install script
+      ansible.builtin.get_url:
+        url: https://get.docker.com
+        dest: /tmp/get-docker.sh
+        mode: '0755'
+
+    - name: Run Docker install script
+      ansible.builtin.command:
+        cmd: /tmp/get-docker.sh
+        creates: /usr/bin/docker # Не выполнять, если docker уже установлен
+
+    - name: Add user 'ansible' to the 'docker' group
+      ansible.builtin.user:
+        name: ansible
+        groups: docker
+        append: yes
+
+    - name: Pull web-server docker image from GHCR
+      community.docker.docker_image:
+        name: ghcr.io/danteshka29-debug/my-first-docker-project:latest
+        source: pull
+
+    - name: Run web-server container
+      community.docker.docker_container:
+        name: my-website
+        image: ghcr.io/danteshka29-debug/my-first-docker-project:latest
+        state: started
+        restart_policy: always
+        published_ports:
+          - "80:80"
