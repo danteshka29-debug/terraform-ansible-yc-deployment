@@ -19,12 +19,48 @@
 -   **Docker:** для контейнеризации веб-приложения.
 -   **Bash:** для создания скрипта-оркестратора.
 
+## 📋 Предварительные требования
+
+Перед началом убедитесь, что на вашей локальной машине (рекомендуется WSL/Linux) установлены:
+-   [Terraform](https://www.terraform.io/downloads.html)
+-   [Ansible](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html)
+-   [Yandex.Cloud CLI](https://cloud.yandex.ru/docs/cli/quickstart)
+-   [Git](https://git-scm.com/downloads)
+
+Вам также понадобятся:
+-   Аккаунт в Yandex.Cloud.
+-   Настроенный Yandex.Cloud CLI (через команду `yc init`).
+-   Пара SSH-ключей.
+
 ## ⚙️ Как использовать
 
-1.  **Клонируйте репозиторий.**
-2.  **Сгенерируйте SSH-ключ** для Ansible (`ssh-keygen ...`).
-3.  **Настройте переменные** в файле `terraform/terraform.tfvars`.
-4.  **Разверните инфраструктуру,** запустив скрипт `./deploy.sh`.
-5.  **Уничтожьте инфраструктуру,** запустив скрипт `./destroy.sh`.
+1.  **Клонируйте репозиторий:**
+    ```bash
+    git clone https://github.com/danteshka29-debug/terraform-ansible-yc-deployment.git
+    cd terraform-ansible-yc-deployment
+    ```
 
-*(Подробные команды смотрите в русской версии README, которая уже есть в репозитории)*.
+2.  **Сгенерируйте SSH-ключ:**
+    Если у вас его нет, создайте SSH-ключ для Ansible (без пароля).
+    ```bash
+    ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa_ansible -C "ansible-key"
+    ```
+
+3.  **Настройте переменные для Terraform:**
+    -   Скопируйте `terraform/terraform.tfvars.example` в новый файл `terraform/terraform.tfvars`.
+    -   Заполните `terraform/terraform.tfvars` вашими реальными данными: `cloud_id`, `folder_id`, `subnet_id` и содержимым вашего **публичного** SSH-ключа (`~/.ssh/id_rsa_ansible.pub`).
+
+4.  **Разверните инфраструктуру:**
+    Запустите главный скрипт развертывания. Он сделает всё за вас.
+    ```bash
+    ./deploy.sh
+    ```
+    В конце выполнения скрипт выведет публичный IP-адрес развернутого веб-сервера.
+
+5.  **Уничтожьте инфраструктуру:**
+    Когда закончите, запустите скрипт для удаления всех созданных в облаке ресурсов.
+    ```bash
+    ./destroy.sh
+    ```
+
+## 📂 Структура проекта
