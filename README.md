@@ -65,15 +65,17 @@
 
 ## 📂 Структура проекта
 
+```
 .
-├── ansible/ # Файлы, относящиеся к Ansible
-│ ├── ansible.cfg # Конфигурация Ansible
-│ ├── inventory.ini # Динамический inventory-файл
-│ └── playbook.yml # Сценарий настройки сервера
-├── terraform/ # Файлы, относящиеся к Terraform
-│ ├── main.tf # Основная конфигурация Terraform
-│ └── terraform.tfvars.example # Файл с примерами переменных
-├── .gitignore # Файл для исключения секретных данных из Git
-├── deploy.sh # Главный скрипт-оркестратор
-├── destroy.sh # Скрипт для уничтожения инфраструктуры
-└── README.md # Этот файл
+├── ansible/
+│   ├── ansible.cfg
+│   ├── inventory.ini
+│   └── playbook.yml
+├── terraform/
+│   ├── main.tf
+│   └── terraform.tfvars.example
+├── .gitignore
+├── deploy.sh
+├── destroy.sh
+└── README.md
+```
